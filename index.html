@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultație ayurvedică personală cu experți din India. Program personalizat pentru echilibrul corpului, minții și spiritului tău. Șri Șri Ayurveda.">
+    <title>Consultație Ayurvedică Personală | Șri Șri Ayurveda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: #14532d;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .ayurveda-green {
+            color: #14532d;
+        }
+
+        .nav-link {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #14532d;
+            transform: translateY(-1px);
+        }
+
+        .benefit-card, .step-card, .specialist-card, .testimonial-card, .price-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), 
+                       box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .benefit-card:hover, .step-card:hover, .specialist-card:hover, .price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+        }
+
+        .ayurveda-bg {
+            background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+        }
+
+        .soft-bg {
+            background-color: #f8fafc;
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .modal {
+            animation: fadeInModal 0.2s ease forwards;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .faq-question {
+            transition: all 0.2s ease;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #14532d, #166534);
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .ayurveda-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #86efac, transparent);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navbar -->
+    <nav id="navbar" class="bg-white border-b border-gray-100 sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center shrink-0" aria-label="Sri Sri Tattva">
+                    <img src="logo-foot.png" alt="Sri Sri Tattva" class="h-10 md:h-12 w-auto object-contain">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#de-ce-ayurveda" class="nav-link text-gray-600 hover:text-emerald-900">De ce Ayurveda</a>
+                    <a href="#cum-functioneaza" class="nav-link text-gray-600 hover:text-emerald-900">Cum funcționează</a>
+                    <a href="#specialisti" class="nav-link text-gray-600 hover:text-emerald-900">Specialiști</a>
+                    <a href="#recenzii" class="nav-link text-gray-600 hover:text-emerald-900">Recenzii</a>
+                    <a href="#preturi" class="nav-link text-gray-600 hover:text-emerald-900">Prețuri</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="http://tiny.cc/ayurvedaro" 
+                       class="inline-flex items-center justify-center px-6 py-3 bg-emerald-900 hover:bg-emerald-800 transition-all text-white text-sm font-semibold rounded-2xl shadow-sm hover:shadow-md">
+                        <span>Programează-te acum</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-gray-600 hover:text-emerald-900 transition-colors"
+                        aria-label="Deschide meniul">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t bg-white">
+            <div class="px-6 py-6 flex flex-col gap-y-4 text-sm font-medium">
+                <a href="#de-ce-ayurveda" class="py-2 text-gray-600 hover:text-emerald-900">De ce Ayurveda</a>
+                <a href="#cum-functioneaza" class="py-2 text-gray-600 hover:text-emerald-900">Cum funcționează</a>
+                <a href="#specialisti" class="py-2 text-gray-600 hover:text-emerald-900">Specialiști</a>
+                <a href="#recenzii" class="py-2 text-gray-600 hover:text-emerald-900">Recenzii</a>
+                <a href="#preturi" class="py-2 text-gray-600 hover:text-emerald-900">Prețuri</a>
+                
+                <div class="pt-4 border-t">
+                    <a href="#rezerva" 
+                       class="flex w-full items-center justify-center px-6 py-3.5 bg-emerald-900 text-white text-sm font-semibold rounded-2xl">
+                        Programează-te acum
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950 text-white">
+        <div class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.07]" style="background-image: url('background.jpg')" aria-hidden="true"></div>
+        <div class="relative max-w-screen-xl mx-auto px-6 pt-16 pb-20 md:pt-20 md:pb-24">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="md:col-span-7 lg:pr-8">
+                    <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 border border-white/20">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-medium tracking-wider">PRACTICĂ AUTENTICĂ • PESTE 40 DE ANI</span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-5xl leading-tight tracking-tighter font-semibold heading-serif mb-5">
+                        Consultație ayurvedică pentru echilibrul tău
+                    </h1>
+                    
+                    <p class="max-w-lg text-xl text-emerald-100 mb-8 leading-relaxed">
+                        Rezervă-ți consultația și primește un program personalizat de obiceiuri de viață și recomandări alimentare, 
+                        adaptate nevoilor unice ale corpului și minții tale.
+                    </p>
+
+                    <!-- Benefits -->
+                    <div class="flex flex-wrap gap-x-8 gap-y-3 mb-8">
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-bolt text-emerald-400 text-xl"></i>
+                            <span class="font-medium">Mai multă energie și vitalitate</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-brain text-emerald-400 text-xl"></i>
+                            <span class="font-medium">Minte clară și echilibru emoțional</span>
+                        </div>
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-moon text-emerald-400 text-xl"></i>
+                            <span class="font-medium">Somn mai bun și odihnitor</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="http://tiny.cc/ayurvedaro" 
+                           class="inline-flex justify-center items-center gap-x-3 bg-white text-emerald-900 hover:bg-emerald-50 transition-all px-8 py-4 rounded-3xl font-semibold text-base shadow-xl shadow-emerald-950/30">
+                            <span>Programează-te acum</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#cum-functioneaza" 
+                           class="inline-flex justify-center items-center gap-x-3 border border-white/30 hover:bg-white/10 transition-all px-8 py-4 rounded-3xl font-medium text-base">
+                            <span>Află cum funcționează</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Stats (left, under CTA — right side is full video) -->
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="rounded-2xl border border-white/15 bg-white/5 px-4 py-3">
+                            <div class="text-2xl font-semibold tracking-tight text-white">20 min</div>
+                            <div class="text-xs text-emerald-200 mt-1 leading-snug">Consultație completă cu specialist</div>
+                        </div>
+                        <div class="rounded-2xl border border-white/15 bg-white/5 px-4 py-3">
+                            <div class="text-2xl font-semibold tracking-tight text-white">30.000+</div>
+                            <div class="text-xs text-emerald-200 mt-1 leading-snug">persoane în Bulgaria au primit îndrumări</div>
+                        </div>
+                        <div class="rounded-2xl border border-white/15 bg-white/5 px-4 py-3">
+                            <div class="text-2xl font-semibold tracking-tight text-white">50+</div>
+                            <div class="text-xs text-emerald-200 mt-1 leading-snug">țări cu practica Șri Șri Ayurveda</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side: Full-height YouTube Short -->
+                <div class="md:col-span-5 flex justify-center md:justify-end">
+                    <div class="w-full max-w-[380px] bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] p-3 sm:p-4 shadow-2xl">
+                        <div class="w-full aspect-[9/16] rounded-[1.5rem] overflow-hidden bg-black shadow-inner">
+                            <!-- Muted autoplay on load (browsers block autoplay WITH sound) -->
+                            <iframe width="100%" height="100%"
+                                    src="https://www.youtube-nocookie.com/embed/PuKo2alqa-k?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=PuKo2alqa-k&amp;rel=0&amp;modestbranding=1&amp;controls=1"
+                                    title="YouTube Short - Ayurveda"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    class="w-full h-full border-0">
+                            </iframe>
+                        </div>
+
+                        <a href="http://tiny.cc/ayurvedaro"
+                           class="mt-4 flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-emerald-900 shadow-lg transition hover:bg-emerald-50">
+                            Programează-te acum
+                        </a>
+                        <p class="mt-3 text-center text-xs text-emerald-200/90">
+                            Vezi cum arată o consultație
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subtle bottom wave -->
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/30 to-transparent"></div>
+    </header>
+
+    <!-- Why Ayurveda / Video Intro -->
+    <section id="de-ce-ayurveda" class="max-w-screen-xl mx-auto px-6 pt-16 pb-12">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <span class="inline-block px-4 py-1.5 text-xs font-semibold tracking-[2px] text-emerald-700 bg-emerald-100 rounded-3xl mb-4">ABORDARE HOLISTICĂ</span>
+            <h2 class="section-header tracking-tight">O abordare antică pentru vindecare holistică</h2>
+        </div>
+
+        <!-- Key points -->
+        <div class="max-w-5xl mx-auto mt-14 grid md:grid-cols-2 gap-x-8 gap-y-10">
+            <div>
+                <h3 class="font-semibold text-2xl tracking-tight ayurveda-green mb-4">Sănătate fizică, mentală și emoțională prin Ayurveda</h3>
+                <p class="text-gray-600 leading-relaxed">Ayurveda nu se concentrează doar pe simptome. Ea caută rădăcina dezechilibrului și oferă îndrumări personalizate prin regim alimentar, obiceiuri corecte, ierburi naturale și terapii.</p>
+            </div>
+            
+            <div class="space-y-8">
+                <div>
+                    <h4 class="font-semibold text-lg mb-2">Ayurveda: știința vieții</h4>
+                    <p class="text-gray-600 text-[15px]">În sanscrită „Ayur-veda” înseamnă „cunoașterea vieții” — un sistem holistic antic care menține în echilibru corpul, mintea și spiritul. Spre deosebire de medicina modernă, ea nu se oprește la simptome, ci caută rădăcina problemei.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-2">Program personalizat pentru stil de viață</h4>
+                    <p class="text-gray-600 text-[15px]">În timpul consultației personale, specialistul pregătește un program cu recomandări alimentare, obiceiuri, ierburi și terapii potrivite ție.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto mt-10 grid md:grid-cols-3 gap-6">
+            <!-- Card 1: Program personal -->
+            <div class="group overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+                <div class="relative h-48">
+                    <img src="oil.jpg" 
+                         alt="Program personalizat de stil de viață ayurvedic" 
+                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60"></div>
+                </div>
+                <div class="p-7">
+                    <h4 class="font-semibold text-xl tracking-tight mb-3">Program de stil de viață personal</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">În timpul consultației personale, specialistul pregătește un program cu recomandări alimentare, obiceiuri, ierburi și terapii potrivite ție.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Ayurveda pură -->
+            <div class="group overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+                <div class="relative h-48">
+                    <img src="zen-buddha.jpg" 
+                         alt="Ayurveda pură și autentică" 
+                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60"></div>
+                </div>
+                <div class="p-7">
+                    <h4 class="font-semibold text-xl tracking-tight mb-3">Ayurveda pură și autentică</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Practică bazată pe tradiții antice, yoga și meditație, cu focus pe echilibrul dintre corp, minte și spirit.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: 40+ ani experiență -->
+            <div class="group overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+                <div class="relative h-48">
+                    <img src="color-pot.jpg" 
+                         alt="Peste 40 de ani de experiență Șri Șri Ayurveda" 
+                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60"></div>
+                </div>
+                <div class="p-7">
+                    <h4 class="font-semibold text-xl tracking-tight mb-3">Peste 40 de ani de experiență în întreaga lume</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed">Șri Șri Ayurveda a ajutat milioane de oameni în peste 50 de țări. Doar în Bulgaria, peste 30.000 de persoane și-au recăpătat sănătatea.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gurudev Quote -->
+        <div class="max-w-3xl mx-auto mt-16 text-center">
+            <div class="ayurveda-divider mb-8"></div>
+            
+            <div class="flex justify-center mb-6">
+                <div class="relative">
+                    <img src="gurudev.webp" 
+                         alt="Maestrul Sri Sri Ravi Shankar" 
+                         class="w-20 h-20 rounded-full object-cover ring-4 ring-emerald-100 shadow-lg">
+                    <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-600 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-heart text-white text-xs"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <blockquote class="text-xl md:text-2xl font-light tracking-tight text-gray-700 leading-snug">
+                „Sănătatea nu este pur și simplu absența bolii, sănătatea se stabilește în Sinele tău. Sănătatea este expresia dinamică a vieții!”
+            </blockquote>
+            <p class="mt-4 text-emerald-700 font-medium">— Maestrul Sri Sri Ravi Shankar</p>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="cum-functioneaza" class="bg-emerald-950 text-white py-16">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center mb-12">
+                <span class="text-emerald-400 text-xs tracking-[3px] font-semibold">PROCES SIMPLU ȘI CLAR</span>
+                <h2 class="section-header text-white mt-3 tracking-tight">Consultația în 3 pași</h2>
+                <p class="mt-4 text-emerald-200 text-lg">Trei pași clari care readuc corpul și mintea în echilibru — de la constituția ta la programul personalizat de sănătate.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Step 1 -->
+                <div class="step-card bg-white/5 border border-white/10 hover:border-emerald-400/30 rounded-3xl p-8">
+                    <img src="pulse-diagnostic-1.jpg" alt="Diagnostic prin puls — determinarea tipului constituțional" class="w-full h-40 object-cover rounded-2xl mb-6">
+                    <div class="step-number mb-4">1</div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Îți determinăm tipul</h3>
+                    <p class="text-emerald-100">Specialistul determină tipul corpului tău și constituția (Vata, Pitta, Kapha) — și de acolo ce alimente și stil de viață sunt potrivite pentru tine.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="step-card bg-white/5 border border-white/10 hover:border-emerald-400/30 rounded-3xl p-8">
+                    <img src="pulse-diagnostic-1-1.jpg" alt="Echilibru și liniște — descoperirea dezechilibrului" class="w-full h-40 object-cover rounded-2xl mb-6">
+                    <div class="step-number mb-4">2</div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Descoperim dezechilibrul</h3>
+                    <p class="text-emerald-100">Determinăm dezechilibrul actual și cum să restabilim echilibrul — cu ierburi specifice și terapie alimentară adaptată.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="step-card bg-white/5 border border-white/10 hover:border-emerald-400/30 rounded-3xl p-8">
+                    <img src="pulse-diagnostic-1-2.jpg" alt="Alimente proaspete — program personalizat de sănătate" class="w-full h-40 object-cover rounded-2xl mb-6">
+                    <div class="step-number mb-4">3</div>
+                    <h3 class="font-semibold text-2xl tracking-tight mb-3">Primești programul</h3>
+                    <p class="text-emerald-100">Primești un program personalizat de alimentație și rutină zilnică — cu recomandări adaptate sezonului și stilului tău de viață.</p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto mt-14">
+                <div class="text-center mb-8">
+                    <span class="inline-block px-5 py-1.5 text-xs font-semibold tracking-[2px] bg-white/10 text-emerald-300 rounded-3xl">CE PROBLEME REZOLVĂM</span>
+                    <h3 class="text-white text-3xl font-semibold tracking-tight mt-3">Oamenii caută adesea îndrumări pentru:</h3>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex items-center gap-x-3 mb-2"><i class="fa-solid fa-head-side-cough text-emerald-400"></i> <span class="font-semibold">Migrenă și dureri de cap</span></div>
+                        <p class="text-sm text-emerald-100">Nasuri pentru alimentație și rutină zilnică la persoanele cu migrene frecvente și dureri de cap.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex items-center gap-x-3 mb-2"><i class="fa-solid fa-stomach text-emerald-400"></i> <span class="font-semibold">Digestie și arsuri la stomac</span></div>
+                        <p class="text-sm text-emerald-100">Abordare personalizată pentru balonare, arsuri, reflux și probleme digestive în funcție de tipul tău.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex items-center gap-x-3 mb-2"><i class="fa-solid fa-balance-scale text-emerald-400"></i> <span class="font-semibold">Echilibru hormonal</span></div>
+                        <p class="text-sm text-emerald-100">Recomandări de alimentație și stil de viață pentru fluctuații hormonale și dezechilibre.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex items-center gap-x-3 mb-2"><i class="fa-solid fa-heart-pulse text-emerald-400"></i> <span class="font-semibold">Glanda tiroidă</span></div>
+                        <p class="text-sm text-emerald-100">Nutriție și obiceiuri zilnice care susțin tonusul și echilibrul glandei tiroide.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex items-center gap-x-3 mb-2"><i class="fa-solid fa-shield-virus text-emerald-400"></i> <span class="font-semibold">Afecțiuni autoimune</span></div>
+                        <p class="text-sm text-emerald-100">Ghidare blândă pentru regim și alimentație, ca suport complementar la tratamentul medical.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                        <div class="flex items-center gap-x-3 mb-2"><i class="fa-solid fa-battery-quarter text-emerald-400"></i> <span class="font-semibold">Tonus scăzut și oboseală</span></div>
+                        <p class="text-sm text-emerald-100">Recuperarea energiei prin alimentație adecvată, ierburi și rutină personalizată.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialists -->
+    <section id="specialisti" class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+            <span class="text-emerald-700 text-xs tracking-[2.5px] font-semibold">EXPERȚI DIN INDIA</span>
+            <h2 class="section-header tracking-tight mt-2">Cunoaște experți ayurvedici din India</h2>
+            <p class="mt-4 text-gray-600">De-a lungul anilor, medicii noștri ayurvedici au ajutat mii de persoane în Bulgaria să își îmbunătățească calitatea vieții și să găsească alinare în afecțiuni cronice.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Doctor 1 -->
+            <div class="specialist-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
+                <img src="dr-shidjit.jpg" alt="Dr. Srijit - Specialist Ayurvedic" 
+                     class="w-full h-auto object-contain bg-[#f7f0e4]">
+                <div class="p-7">
+                    <span class="font-semibold text-2xl tracking-tight">Dr. Srijit</span>
+                    <span class="block text-emerald-700 text-sm font-medium mt-1">Specialist Ayurvedic • India</span>
+                    <div class="mt-4 text-sm text-gray-600 leading-relaxed">
+                        Specialist ayurvedic din India cu experiență îndelungată în consultații ayurvedice personale. 
+                        Doctor în medicină ayurvedică de la Universitatea Rajiv Gandhi din Bangalore.
+                    </div>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="text-xs px-3.5 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">Consultații personale</span>
+                        <span class="text-xs px-3.5 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">Medicină ayurvedică</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor 2 -->
+            <div class="specialist-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
+                <img src="dr-shveta.jpg" alt="Dr. Shweta Uni Nilanjana - Medic Ayurvedic" 
+                     class="w-full h-auto object-contain bg-[#f7f0e4]">
+                <div class="p-7">
+                    <span class="font-semibold text-2xl tracking-tight">Dr. Shweta Uni Nilanjana</span>
+                    <span class="block text-emerald-700 text-sm font-medium mt-1">Medic Ayurvedic • India</span>
+                    <div class="mt-4 text-sm text-gray-600 leading-relaxed">
+                        Medic ayurvedic din India, absolventă a Universității Sri Sri de Științe și Cercetări Ayurvedice din Bangalore. 
+                        Practică consultații ayurvedice personale de 8 ani, ajutând peste 10.000 de persoane cu migrene, probleme hormonale, digestive, tensiune arterială și atacuri de panică.
+                    </div>
+                    <div class="mt-5 flex flex-col gap-2 items-start">
+                        <span class="text-xs px-3.5 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">8 ani practică</span>
+                        <span class="text-xs px-3.5 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">10.000+ pacienți</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor 3 -->
+            <div class="specialist-card bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm">
+                <img src="dr-uni.jpg" alt="Dr. Uni Nilanjana - Medic Ayurvedic" 
+                     class="w-full h-auto object-contain bg-[#f7f0e4]">
+                <div class="p-7">
+                    <span class="font-semibold text-2xl tracking-tight">Dr. Uni Nilanjana</span>
+                    <span class="block text-emerald-700 text-sm font-medium mt-1">Medic Ayurvedic • India</span>
+                    <div class="mt-4 text-sm text-gray-600 leading-relaxed">
+                        Medic ayurvedic din India cu doctorat în medicină ayurvedică, specializat în Panchakarma. A practicat în India, Nepal, Oman și Rusia. A ajutat zeci de mii de oameni să își recapete sănătatea și un stil de viață echilibrat.
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-xs px-3.5 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">Panchakarma</span>
+                        <span class="text-xs px-3.5 py-1 bg-emerald-100 text-emerald-700 rounded-2xl font-medium">Experiență internațională</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="recenzii" class="soft-bg py-16 border-t border-b">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="mb-9">
+                <span class="text-emerald-700 text-xs tracking-[2.5px] font-semibold">CE SPUN PACIENTII NOȘTRI</span>
+                <h2 class="section-header tracking-tight mt-1">Rezultate reale, vieți transformate</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card border border-gray-100 rounded-3xl p-8">
+                    <div class="flex mb-5">
+                        <i class="fa-solid fa-quote-left text-3xl text-emerald-200"></i>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">„După 2 luni de recomandări — alimentație corectă și ierburi — energia mi-a revenit. Dorm mai bine și mă simt din nou eu însumi.”</p>
+                    <div class="mt-6 pt-5 border-t flex items-center gap-x-3">
+                        <div class="font-medium">Adriana Ivanova</div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card border border-gray-100 rounded-3xl p-8">
+                    <div class="flex mb-5">
+                        <i class="fa-solid fa-quote-left text-3xl text-emerald-200"></i>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">„Chiar din prima lună am simțit o minte mai clară și mai multă concentrare la muncă. Metoda este extrem de precisă și eficientă.”</p>
+                    <div class="mt-6 pt-5 border-t flex items-center gap-x-3">
+                        <div class="font-medium">Constantin Dragov</div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card border border-gray-100 rounded-3xl p-8">
+                    <div class="flex mb-5">
+                        <i class="fa-solid fa-quote-left text-3xl text-emerald-200"></i>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">„Consultație precisă și un regim clar — alimente, ierburi, rutină zilnică. Am știut exact ce să fac și am văzut rezultate rapid.”</p>
+                    <div class="mt-6 pt-5 border-t flex items-center gap-x-3">
+                        <div class="font-medium">Krasa Puleva</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="preturi" class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="max-w-2xl mx-auto text-center mb-10">
+            <span class="text-emerald-700 text-xs tracking-[2.5px] font-semibold">TRANSPARENT ȘI ACCESIBIL</span>
+            <h2 class="section-header tracking-tight mt-2">Prețuri și rezervare</h2>
+            <p class="mt-3 text-gray-600">Alege varianta care ți se potrivește. Plata online sau la fața locului.</p>
+        </div>
+
+        <div class="max-w-md mx-auto">
+            <!-- Main Pricing Card -->
+            <div class="price-card border border-emerald-900/10 rounded-3xl p-9 bg-white shadow-sm flex flex-col">
+                <div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="font-semibold text-2xl">Consultație ayurvedică personală</span>
+                            <span class="block text-sm text-gray-500 mt-1">20 minute • Adulți</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <div class="flex items-baseline gap-x-2">
+                            <span class="text-5xl font-semibold tracking-tighter text-emerald-900">150</span>
+                            <span class="font-medium text-xl text-gray-500">RON</span>
+                            <span class="ml-2 text-sm line-through text-red-500/70">300 RON</span>
+                        </div>
+                        <div class="text-emerald-700 text-sm font-medium mt-1">preț special</div>
+                    </div>
+                </div>
+                
+                <div class="mt-auto pt-8">
+                    <a href="http://tiny.cc/ayurvedaro" 
+                       class="block w-full text-center py-3.5 bg-emerald-900 hover:bg-emerald-800 transition-colors text-white font-semibold rounded-2xl">
+                        Programează-te acum
+                    </a>
+                    <p class="text-center text-xs text-gray-500 mt-3">Include program personalizat + recomandări de ierburi</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-2xl mx-auto mt-8 text-center text-sm text-gray-600 bg-emerald-50 border border-emerald-100 rounded-3xl px-8 py-5">
+            <strong>Pregătire importantă:</strong> Pentru acuratețea consultației, nu consuma alimente sau băuturi cu 3 ore înainte (doar apă este permisă).<br>
+            <span class="text-emerald-700 font-medium">Durata consultației: 20 minute.</span>
+        </div>
+    </section>
+
+    <!-- FAQ (moved up) -->
+
+    <!-- FAQ -->
+    <section class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-emerald-700 text-xs tracking-[2.5px] font-semibold">ÎNTREBĂRI FRECVENTE</span>
+                <h2 class="section-header tracking-tight mt-2">Tot ce trebuie să știi</h2>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ Item 1 -->
+                <details class="group bg-white border border-gray-100 rounded-3xl px-7 py-1">
+                    <summary class="faq-question flex justify-between items-center py-5 cursor-pointer list-none font-medium text-lg">
+                        Cât durează consultația?
+                        <i class="fa-solid fa-chevron-down text-emerald-700 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="pb-6 text-gray-600 leading-relaxed">
+                        Consultația ayurvedică personală durează aproximativ 20 de minute. Acest timp este suficient pentru a determina constituția pacientului, dezechilibrul temporar și regimul individual.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="group bg-white border border-gray-100 rounded-3xl px-7 py-1">
+                    <summary class="faq-question flex justify-between items-center py-5 cursor-pointer list-none font-medium text-lg">
+                        Pentru ce tip de probleme este recomandată?
+                        <i class="fa-solid fa-chevron-down text-emerald-700 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="pb-6 text-gray-600 leading-relaxed">
+                        Nu există limită în privința bolilor sau problemelor. Consultația poate fi utilă atât pentru diverse afecțiuni de sănătate (migrenă, probleme digestive, dezechilibre hormonale, oboseală cronică etc.), cât și pentru persoanele care doresc să înțeleagă mai bine corpul lor și să mențină un echilibru mai bun.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="group bg-white border border-gray-100 rounded-3xl px-7 py-1">
+                    <summary class="faq-question flex justify-between items-center py-5 cursor-pointer list-none font-medium text-lg">
+                        Există contraindicații sau efecte secundare?
+                        <i class="fa-solid fa-chevron-down text-emerald-700 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="pb-6 text-gray-600 leading-relaxed">
+                        Recomandările ayurvedice includ sfaturi naturale pentru alimente, ierburi și obiceiuri de viață. Dacă urmezi un tratament medicamentos existent, este recomandat să consulți recomandările cu medicul curant.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="group bg-white border border-gray-100 rounded-3xl px-7 py-1">
+                    <summary class="faq-question flex justify-between items-center py-5 cursor-pointer list-none font-medium text-lg">
+                        Cât de des este bine să faci o consultație?
+                        <i class="fa-solid fa-chevron-down text-emerald-700 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="pb-6 text-gray-600 leading-relaxed">
+                        Se recomandă o consultație ayurvedică personală o dată pe sezon, aproximativ la fiecare 3 luni, până când persoana începe să recunoască mai bine nevoile corpului și schimbările sezoniere ale echilibrului.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 5 -->
+                <details class="group bg-white border border-gray-100 rounded-3xl px-7 py-1">
+                    <summary class="faq-question flex justify-between items-center py-5 cursor-pointer list-none font-medium text-lg">
+                        Cum să te pregătești înainte de consultație?
+                        <i class="fa-solid fa-chevron-down text-emerald-700 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="pb-6 text-gray-600 leading-relaxed">
+                        Pentru acuratețea consultației este important să nu consumi alimente și băuturi cu 3 ore înainte. Poți bea doar apă. Dacă ai rezultate recente de analize, le poți aduce sau trimite înainte.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="max-w-screen-xl mx-auto px-6 pb-16">
+        <div class="relative overflow-hidden bg-gradient-to-br from-emerald-900 to-emerald-950 rounded-3xl px-10 py-14 text-center text-white">
+            <div class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.07]" style="background-image: url('background.jpg')" aria-hidden="true"></div>
+            <div class="relative z-10">
+                <h2 class="text-4xl font-semibold tracking-tight">Vrei să afli ce are nevoie corpul tău?</h2>
+                <p class="mt-3 max-w-md mx-auto text-emerald-200">O consultație personalizată te ajută să înțelegi constituția ta și să primești un program clar de alimentație, obiceiuri și ierburi.</p>
+                
+                <a href="http://tiny.cc/ayurvedaro" 
+                   class="mt-8 inline-flex items-center justify-center gap-x-3 bg-white hover:bg-emerald-50 active:bg-white transition-all text-emerald-900 font-semibold px-10 py-4 rounded-3xl text-base">
+                    Programează-te acum
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                
+                <div class="mt-6 text-xs text-emerald-300">Consultații online și la fața locului • Suport după programare</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t">
+        <div class="max-w-screen-xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-y-8">
+                <div>
+                    <span class="font-semibold tracking-tight">Șri Șri Ayurveda</span>
+                    <span class="text-xs text-gray-400 block -mt-0.5">Consultații personale</span>
+                </div>
+
+                <div class="flex flex-wrap gap-x-8 text-sm text-gray-500">
+                    <a href="#" class="hover:text-emerald-700 transition-colors">Despre noi</a>
+                    <a href="#faq" class="hover:text-emerald-700 transition-colors">Întrebări frecvente</a>
+                    <a href="#preturi" class="hover:text-emerald-700 transition-colors">Prețuri</a>
+                    <a href="#rezerva" class="hover:text-emerald-700 transition-colors">Contact</a>
+                </div>
+
+                <div class="text-xs text-gray-400">
+                    © 2026 Șri Șri Ayurveda. Toate drepturile rezervate.<br class="md:hidden"> 
+                    <span class="hidden md:inline">•</span> Practică autentică din India
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" onclick="hideVideoModal()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-6">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <div class="flex justify-between items-center px-6 py-4 border-b">
+                <span class="font-semibold">Introducere în Ayurveda – Șri Șri Ayurveda</span>
+                <button onclick="hideVideoModal()" class="text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+            </div>
+            <div class="aspect-video bg-black">
+                <!-- Replace this iframe with your actual video embed from YouTube or Vimeo -->
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/3b8x8jK3v5A" 
+                        title="Ayurveda Introduction" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="px-6 py-4 text-xs text-gray-500 flex items-center justify-between bg-gray-50">
+                <span>Videoul de mai sus este un exemplu. Înlocuiește cu videoul oficial de pe canalul Șri Șri Ayurveda.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#14532d');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'serif-custom': ['Playfair Display', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+        }
+
+        // Mobile menu
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                
+                const icon = btn.querySelector('i');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.querySelector('i').classList.remove('fa-times');
+                    btn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+        }
+
+        // Video Modal
+        function showVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Optional: pause any playing media when closing
+        }
+
+        function hideVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            
+            // Stop video playback
+            const iframe = modal.querySelector('iframe');
+            if (iframe) {
+                const src = iframe.src;
+                iframe.src = src; // reload to stop video
+            }
+        }
+
+        // Smooth scroll for anchor links
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        const offset = 80;
+                        const bodyRect = document.body.getBoundingClientRect().top;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition - bodyRect - offset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Form handling (Formspree)
+        function initForm() {
+            const form = document.querySelector('form[action*="formspree"]');
+            if (!form) return;
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = `<span>Se trimite...</span>`;
+                submitBtn.disabled = true;
+
+                try {
+                    const formData = new FormData(form);
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        // Success
+                        form.reset();
+                        submitBtn.innerHTML = `✓ Cerere trimisă cu succes!`;
+                        submitBtn.classList.add('!bg-emerald-600');
+                        
+                        setTimeout(() => {
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.disabled = false;
+                            submitBtn.classList.remove('!bg-emerald-600');
+                            
+                            // Show nice thank you message
+                            const thankYou = document.createElement('div');
+                            thankYou.className = `mt-4 p-4 bg-emerald-900/10 border border-emerald-900/20 rounded-2xl text-center text-sm`;
+                            thankYou.innerHTML = `Mulțumim! Te vom contacta în maxim 24 de ore pentru a confirma programarea.`;
+                            form.parentNode.appendChild(thankYou);
+                            
+                            setTimeout(() => {
+                                thankYou.style.transition = 'all 0.4s ease';
+                                thankYou.style.opacity = '0';
+                                setTimeout(() => thankYou.remove(), 300);
+                            }, 4500);
+                        }, 2200);
+                    } else {
+                        throw new Error('Eroare la trimitere');
+                    }
+                } catch (error) {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    alert('A apărut o eroare. Te rugăm să încerci din nou sau să ne contactezi direct.');
+                }
+            });
+        }
+
+        // Initialize everything
+        function initialize() {
+            initializeTailwind();
+            initNavbar();
+            initMobileMenu();
+            initSmoothScroll();
+            initForm();
+
+            // Keyboard escape for modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modal = document.getElementById('video-modal');
+                    if (!modal.classList.contains('hidden')) {
+                        hideVideoModal();
+                    }
+                }
+            });
+
+            // Optional: Preload images if needed
+            console.log('%c[Landing Page] Romanian Ayurvedic landing page initialized successfully.', 'color:#166534');
+        }
+
+        // Boot the page
+        window.onload = initialize;
+    </script>
+</body>
+</html>
